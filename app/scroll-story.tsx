@@ -36,10 +36,6 @@ function scrubScene(pin: HTMLElement, scene: HTMLElement, progress: number) {
     set("--detail", phase(time, 9.28, 9.91));
     set("--leave", phase(time, 10.58, 11));
     return phase(time, 9.28, 9.91) + phase(time, 10.00, 10.37);
-  } else if (scene.classList.contains("outcomes")) {
-    const time = progress * 7.4;
-    set("--goal-enter", phase(time, 1.4, 2.6));
-    return phase(time, 3.3, 3.95) + phase(time, 4.6, 5.22) + phase(time, 5.9, 6.48);
   } else if (scene.id === "planning") {
     const time = progress * 8.7;
     set("--gallery-enter", phase(time, .4, 1.65));
@@ -195,6 +191,21 @@ export default function ScrollStory({ children }: { children: ReactNode }) {
         const top = scene.top - visualY;
         const progress = clamp(-top / Math.max(1, scene.height - scene.pinHeight));
         const approach = clamp(1 - top / Math.max(1, viewport));
+        if (scene.scene.dataset.scrollScene === "steps" && top < viewport && top + scene.height > 0) {
+          const focusLine = viewport * .52;
+          const steps = Array.from(scene.scene.children);
+          let closest = steps[0];
+          let distance = Infinity;
+          for (const step of steps) {
+            const bounds = step.getBoundingClientRect();
+            const gap = Math.abs(bounds.top + bounds.height / 2 - focusLine);
+            if (gap < distance) {
+              closest = step;
+              distance = gap;
+            }
+          }
+          for (const step of steps) step.toggleAttribute("data-current", step === closest);
+        }
         if (scene.follow?.(progress, dt, resized)) schedule();
         if (scene.progress === progress && scene.approach === approach && !resized) return;
 

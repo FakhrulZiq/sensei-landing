@@ -7,11 +7,13 @@ export default function GalleryVideo({ clip }: { clip: string }) {
   useEffect(() => {
     const player = ref.current;
     if (!player) return;
+    const source = `/tour/${clip}.webm`;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
     function sync() {
       if (!player) return;
       if (visible && !motion.matches && !document.hidden) {
+        if (player.getAttribute("src") !== source) player.src = source;
         void player.play().catch(() => {});
       } else {
         player.pause();
@@ -30,7 +32,7 @@ export default function GalleryVideo({ clip }: { clip: string }) {
       document.removeEventListener("visibilitychange", sync);
       player.pause();
     };
-  }, []);
+  }, [clip]);
   return <video ref={ref} className="gallery-film" muted loop playsInline preload="none"
-    poster={`/tour/${clip}.webp`} src={`/tour/${clip}.webm`} />;
+    poster={`/tour/${clip}.webp`} />;
 }

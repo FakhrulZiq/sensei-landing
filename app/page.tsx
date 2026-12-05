@@ -11,16 +11,21 @@ import ScrollStory from "./scroll-story";
 import { Wordmark, SiteHeader } from "./site-navigation";
 
 const stores = [
-  { name: "App Store", icon: "apple", url: httpsLink(process.env.SENSEI_APP_STORE_URL) },
-  { name: "Google Play", icon: "play", url: httpsLink(process.env.SENSEI_GOOGLE_PLAY_URL) },
+  { label: "Download on the App Store", image: "/store-badges/app-store.svg", width: 120, height: 40, url: httpsLink(process.env.SENSEI_APP_STORE_URL) },
+  { label: "Get it on Google Play", image: "/store-badges/google-play.png", width: 564, height: 168, url: httpsLink(process.env.SENSEI_GOOGLE_PLAY_URL) },
 ] as const;
 
 function PlatformActions() {
-  return <div className="platform-actions">
-    {stores.map(({ name, icon, url }) => url
-      ? <a key={name} href={url}><Icon name={icon} />{name}</a>
-      : <button key={name} type="button" disabled><Icon name={icon} />{name}</button>)}
-  </div>;
+  return (
+    <div className="platform-actions">
+      {stores.map(({ label, image, width, height, url }) => {
+        const badge = <Image src={image} alt={label} width={width} height={height} unoptimized />;
+        return url
+          ? <a key={label} href={url}>{badge}</a>
+          : <button key={label} type="button" disabled>{badge}</button>;
+      })}
+    </div>
+  );
 }
 
 function CategoryStack() {
@@ -39,16 +44,16 @@ function CategoryStack() {
 }
 
 const captureSteps = [
-  { title: "Organize your expenses", copy: "Capture a receipt and group your spending by category.", visual: <CategoryStack /> },
-  { title: "Review the details", copy: "Check the amount, shop, and category before saving.", visual: <CapturePreview screen="review" /> },
-  { title: "Save it to your records", copy: "The expense appears in your transactions, ready to count toward your spending and budgets.", visual: <CapturePreview screen="saved" /> },
+  { title: "Start with a receipt", copy: "Use a photo or PDF with SenSei Plus, or enter the purchase yourself.", visual: <CategoryStack /> },
+  { title: "Check the details", copy: "Review the amount, shop, and category before saving.", visual: <CapturePreview screen="review" /> },
+  { title: "See it in your spending", copy: "Once you save the coffee under Food & drinks, it counts toward your spending and any budget you’ve set for that category.", visual: <CapturePreview screen="saved" /> },
 ];
 
 const planningSteps = [
-  { title: "See where it went", copy: "Break down your spending by category and see how it changes over time.", visual: <GalleryVideo clip="insights" /> },
-  { title: "Stay within your budget", copy: "Set category limits and see what you have left for the month.", visual: <GalleryVideo clip="budget" /> },
-  { title: "Review your records", copy: "Check the details of a saved expense.", visual: <GalleryVideo clip="records" /> },
-  { title: "Know what’s due", copy: "Keep recurring commitments together so you can plan for the next payment.", visual: <GalleryVideo clip="commitments" /> },
+  { title: "See where the money went", copy: "Compare spending by category over time and see how small purchases add up.", visual: <GalleryVideo clip="insights" /> },
+  { title: "See what’s left to spend", copy: "Set a monthly budget and category limits, and set money aside in savings pots.", visual: <GalleryVideo clip="budget" /> },
+  { title: "Find the purchases behind a total", copy: "Open your records to check the shop, amount, and category of a saved expense.", visual: <GalleryVideo clip="records" /> },
+  { title: "Know what’s due next", copy: "Track bills, loans, and subscriptions. Set reminders for bills, budget limits, and payday on your phone.", visual: <GalleryVideo clip="commitments" /> },
 ];
 
 type StoryStep = { title: string; copy: string; visual: ReactNode };
@@ -103,25 +108,50 @@ function Chapter({ id, label, title, copy, steps }: { id: string; label: string;
   );
 }
 
-const outcomes = [
-  { icon: "receipt", label: "Keep track of expenses" },
-  { icon: "chart", label: "Understand your spending" },
-  { icon: "wallet", label: "Track your budget" },
-  { icon: "plan", label: "Plan what’s due" },
-] as const;
-
-function Outcomes() {
+function NotificationStory() {
   return (
-    <section className="outcomes" aria-labelledby="outcomes-title" data-scroll-scene>
-      <div className="outcomes-pin site-shell" data-scroll-pin>
-        <h2 id="outcomes-title" className="section-label">What do you want to do?</h2>
-        <div className="goal-icons" aria-hidden="true">{["records", "insights", "budget", "commitments"].map((clip, index) =>
-          <span key={clip} data-scroll-layer={index}><Image src={`/tour/${clip}-icon.webp`} alt="" width={112} height={112} /></span>)}</div>
-        <ol className="outcomes-list">
-          {outcomes.map(({ icon, label }, index) => (
-            <li key={label} data-scroll-layer={index}><span><Icon name={icon} /></span><strong><b>{label.split(" ")[0]}</b>{label.slice(label.indexOf(" "))}</strong></li>
-          ))}
-        </ol>
+    <section id="notifications" className="story-band notification-story" aria-labelledby="notification-title">
+      <div className="site-shell story-band-inner">
+        <div className="story-band-intro">
+          <h2 id="notification-title">Your bank sends an alert. SenSei helps you record it.</h2>
+          <p>You pay for coffee, and a bank alert lights up your phone. With optional capture, SenSei looks for payments and money received in supported alerts. You decide which entries to save.</p>
+        </div>
+        <div className="alert-example" data-sample="true">
+          <p>Example payment</p>
+          <strong className="payment-amount">RM 18.50</strong>
+          <ol data-scroll-scene="steps">
+            <li><span className="payment-node" aria-hidden="true"><Icon name="bell" /></span><h3>Bank alert</h3><p>RM 18.50 paid at Kedai Kopi.</p></li>
+            <li><span className="payment-node" aria-hidden="true"><Icon name="receipt" /></span><h3>Review inbox</h3><p>Check the merchant, amount, and category.</p></li>
+            <li><span className="payment-node" aria-hidden="true"><Icon name="checkCircle" /></span><h3>Saved transaction</h3><p>RM 18.50 under Food &amp; drinks.</p></li>
+          </ol>
+        </div>
+        <dl className="story-band-details">
+          <div><dt>Android</dt><dd>If you grant Notification access, SenSei reads the titles and text of app notifications on your phone, including while SenSei is closed. Matching payment alerts go to the review inbox.</dd></div>
+          <div><dt>iPhone</dt><dd>You set up a Shortcuts automation. SenSei reads the title and text that your automation sends.</dd></div>
+          <div><dt>Bank access</dt><dd>Capture uses alerts from your phone. SenSei never connects directly to your bank or asks for a bank login, PIN, or one-time code.</dd></div>
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function SecurityStory() {
+  return (
+    <section id="security" className="story-band security-story" aria-labelledby="security-title">
+      <div className="site-shell story-band-inner">
+        <div className="story-band-intro">
+          <h2 id="security-title">Your records stay under your control.</h2>
+          <p>SenSei keeps financial records on your phone. If you choose to back them up or use them on another device, end-to-end encryption protects the records you sync.</p>
+        </div>
+        <dl className="story-band-details" data-scroll-scene="steps">
+          <div><dt><Icon name="lock" />App lock on your phone</dt><dd>Use a SenSei PIN or supported biometrics, such as Face ID, Touch ID, or fingerprint. Your phone handles the biometric check.</dd></div>
+          <div><dt><Icon name="laptop" />End-to-end encrypted sync</dt><dd>Your phone encrypts records before uploading them. SenSei stores the encrypted records, and the devices you authorize can open them. A recovery passphrase protects the key you need to restore your backup.</dd></div>
+          <div><dt><Icon name="phone" />Optional permissions</dt><dd>Turn off alert capture or location access at any time. Pending alerts and recent notification history stay on your phone. If you save an alert as a receipt, its text can be included in encrypted backup.</dd></div>
+        </dl>
+        <nav className="story-policy-links" aria-label="Security and privacy information">
+          <Link href="/privacy">Read the privacy policy</Link>
+          <Link href="/legal">Explore product policies</Link>
+        </nav>
       </div>
     </section>
   );
@@ -130,8 +160,10 @@ function Outcomes() {
 function OpeningPanel({ repeat = false }: { repeat?: boolean }) {
   return (<div className="opening-panel">
               <div className="opening-copy">
-                <h1 id={repeat ? undefined : "hero-title"}>See where your money goes.</h1>
-                <p>Personal finance with SenSei</p>
+                <div data-enter={repeat ? undefined : ""}>
+                  <h1 id={repeat ? undefined : "hero-title"}>Meet SenSei.</h1>
+                  <p>A personal finance app to track spending, set budgets, and plan for what’s due.</p>
+                </div>
                 <PlatformActions />
               </div>
               <div className="phone-pair" aria-hidden="true" data-sample="true">
@@ -172,18 +204,19 @@ export default function Home() {
                 <path d="M8 5 Q90 58 44 132" pathLength="1" /><circle className="trace-head" r="3.3" />
               </svg>
               <Image src="/sensei-mark.svg" width={36} height={36} alt="" unoptimized />
-              <h2>Your money at a glance.</h2>
-              <p>See what came in, what went out, and what you have left.</p>
+              <h2>It starts with what you spend.</h2>
+              <p>When purchases are scattered across alerts and receipts, it’s hard to tell what you have left.</p>
             </div>
             </div>
           </section>
-          <Chapter id="capture" label="Capture" title="Turn receipts into records." copy="Add expenses from receipts and review them before they go into your records. Supported bank alerts can also go to your review inbox when you set up capture and grant the necessary permissions." steps={captureSteps} />
-          <Outcomes />
-          <Chapter id="planning" label="Insights & planning" title="Make a plan for the month." copy="See what you’ve spent, how much is left in your budget, and which bills are coming up." steps={planningSteps} />
+          <NotificationStory />
+          <Chapter id="capture" label="Receipts & transactions" title="Give every purchase a place." copy="If there’s no alert, add a receipt or enter the expense by hand. Either way, you can check the details before it joins your spending history." steps={captureSteps} />
+          <RecordDeck />
+          <Chapter id="planning" label="Insights & planning" title="Make a plan for the rest of the month." copy="Once that coffee is in your records, you can see how it fits alongside groceries, rent, and the bills still to come." steps={planningSteps} />
 
           <section className="report-scene" data-scroll-scene aria-labelledby="report-title">
             <div className="report-pin" data-scroll-pin>
-              <div className="report-intro"><div className="report-ring"><div className="report-dots" aria-hidden="true"><i /><i /><Icon name="chart" /><i /><i /></div><h2 id="report-title">Track your spending</h2></div></div>
+              <div className="report-intro"><div className="report-ring"><div className="report-dots" aria-hidden="true"><i /><i /><Icon name="chart" /><i /><i /></div><h2 id="report-title">Check in before the next bill</h2></div></div>
               <div className="report-cards">
                 <article><div aria-hidden="true" data-sample="true"><PlanPreview screen="insights" /></div><h3>See your spending patterns</h3></article>
                 <article><div aria-hidden="true" data-sample="true"><PlanPreview screen="budget" /></div><h3>Follow your budget</h3></article>
@@ -201,11 +234,11 @@ export default function Home() {
                 <div className="floating-device device-four"><BrowserPreview /></div>
                 <div className="floating-device device-five"><CapturePreview screen="saved" /></div>
               </div>
-              <div className="sync-copy"><p>Encrypted sync across</p><h2 id="sync-title">Your devices</h2>
-                <Link href="/privacy">How privacy works</Link></div>
+              <div className="sync-copy"><p>SenSei Plus</p><h2 id="sync-title">Plan on a bigger screen</h2>
+                <p>Approve your browser with your phone, then compare budget cycles, explore spending reports, and forecast upcoming payments.</p></div>
             </div>
           </section>
-          <RecordDeck />
+          <SecurityStory />
           <PlusPlans />
           <section id="download" className="site-shell closing-section" aria-labelledby="closing-title" data-scroll-scene data-scroll-pin>
             <div className="closing-panel">
@@ -226,7 +259,7 @@ export default function Home() {
           </section>
           <footer className="tour-footer">
             <div><div className="footer-download"><Wordmark /><PlatformActions /></div><small>© SenSei</small></div>
-            <nav aria-label="Explore SenSei"><a href="#capture">How it works</a><a href="#planning">Planning</a><a href="#pricing">SenSei Plus</a><a href="#contact">Contact us</a></nav>
+            <nav aria-label="Explore SenSei"><a href="#notifications">Payment alerts</a><a href="#planning">Planning</a><a href="#security">Security</a><a href="#pricing">SenSei Plus</a><a href="#contact">Contact us</a></nav>
             <nav aria-label="Product policies"><Link href="/legal">Policies</Link><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms and Conditions</Link><Link href="/subscriptions">Subscriptions</Link><Link href="/account-deletion">Account and Data Deletion</Link></nav>
           </footer>
           <section id="contact" className="contact-scene" aria-labelledby="contact-title">

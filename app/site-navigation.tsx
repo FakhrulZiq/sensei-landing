@@ -17,8 +17,9 @@ export function SiteHeader({ marketing = false, repeat = false }: { marketing?: 
       <div className="site-shell header-inner">
         <Wordmark />
         <nav aria-label="Main navigation">
-          {marketing && <a href="#capture">How it works</a>}
+          {marketing && <a href="#notifications">Alerts</a>}
           {marketing && <a href="#planning">Planning</a>}
+          {marketing && <a href="#security">Security</a>}
           {marketing ? <a href="#pricing">Pricing</a> : <Link href="/legal">Policies</Link>}
         </nav>
         {marketing && <a className="action action--header" href="#download">Get SenSei</a>}
