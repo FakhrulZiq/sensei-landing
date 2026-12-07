@@ -30,12 +30,9 @@ function scrubScene(pin: HTMLElement, scene: HTMLElement, progress: number) {
     set("--caption", phase(time, 3.65, 4.2));
     set("--exit", phase(time, 4.85, 5.45));
   } else if (scene.id === "capture") {
-    const time = 5.45 + progress * 5.55;
-    set("--land", phase(time, 5.45, 6.29));
-    set("--unfold", phase(time, 6.37, 7.06));
-    set("--detail", phase(time, 9.28, 9.91));
-    set("--leave", phase(time, 10.58, 11));
-    return phase(time, 9.28, 9.91) + phase(time, 10.00, 10.37);
+    set("--land", phase(progress, 0, .15));
+    set("--leave", phase(progress, .93, 1));
+    return phase(progress, .29, .42) + phase(progress, .62, .75);
   } else if (scene.id === "planning") {
     const time = progress * 8.7;
     set("--gallery-enter", phase(time, .4, 1.65));
@@ -45,56 +42,11 @@ function scrubScene(pin: HTMLElement, scene: HTMLElement, progress: number) {
     set("--cards", phase(progress, .45, .61));
     set("--first-tile", phase(progress, .52, .65));
     set("--second-tile", phase(progress, .54, .67));
-    set("--chart-fill", phase(progress, .57, .71));
   } else if (scene.classList.contains("sync-scene")) {
     set("--device-travel", ease(progress));
     set("--sync-reveal", phase(progress, .24, .55));
   }
   return 0;
-}
-
-// Each row follows its neighbor. Feed units span the full 3.25-row travel.
-function captureTrain(rows: NodeListOf<HTMLElement>) {
-  const tiles = Array.from(rows, node => ({ node, position: 0, velocity: 0 }));
-  let previousTarget = -1;
-  let direction = 1;
-  let moving = false;
-
-  return (progress: number, dt: number, reset: boolean) => {
-    const target = phase(5.45 + progress * 5.55, 7.74, 8.77);
-    if (target === previousTarget && !moving && !reset) return false;
-    if (target !== previousTarget) direction = target > previousTarget ? 1 : -1;
-    previousTarget = target;
-    moving = false;
-    let neighbor = target;
-    for (let step = 0; step < tiles.length; step++) {
-      const tile = tiles[direction === 1 ? step : tiles.length - 1 - step];
-      if (reset || progress < .30 || progress > .75) {
-        tile.position = target;
-        tile.velocity = 0;
-      } else {
-        // Analytic damped spring, independent of display refresh rate.
-        const rate = step === 0 ? 85 : 45;
-        const decay = Math.exp(-rate * dt);
-        const displacement = tile.position - neighbor;
-        const slope = tile.velocity + rate * displacement;
-        const next = neighbor + (displacement + slope * dt) * decay;
-        // Keep adjacent tiles legible through fast flicks and reversals.
-        const gap = Math.max(-.032, Math.min(.12, (neighbor - next) * direction));
-        tile.position = step === 0 ? next : neighbor - direction * gap;
-        tile.velocity = (tile.velocity - rate * slope * dt) * decay;
-        if (Math.abs(tile.position - target) < .0002 && Math.abs(tile.velocity) < .006) {
-          tile.position = target;
-          tile.velocity = 0;
-        } else {
-          moving = true;
-        }
-      }
-      tile.node.style.setProperty("--tile-feed", tile.position.toFixed(5));
-      neighbor = tile.position;
-    }
-    return moving;
-  };
 }
 
 export default function ScrollStory({ children }: { children: ReactNode }) {
@@ -113,9 +65,6 @@ export default function ScrollStory({ children }: { children: ReactNode }) {
         scene,
         pin,
         layers,
-        follow: scene.id === "capture"
-          ? captureTrain(pin.querySelectorAll<HTMLElement>(".capture-row"))
-          : undefined,
         top: 0,
         height: 0,
         pinHeight: 0,
@@ -174,7 +123,6 @@ export default function ScrollStory({ children }: { children: ReactNode }) {
         visualY += (y - visualY) * -Math.expm1(-elapsed / 28);
         if (Math.abs(y - visualY) < .35) visualY = y;
       }
-      const dt = Math.min(1 / 30, Math.max(0, now - lastFrame) / 1000);
       lastFrame = now;
       lastY = y;
       if (visualY !== y) schedule();
@@ -206,7 +154,6 @@ export default function ScrollStory({ children }: { children: ReactNode }) {
           }
           for (const step of steps) step.toggleAttribute("data-current", step === closest);
         }
-        if (scene.follow?.(progress, dt, resized)) schedule();
         if (scene.progress === progress && scene.approach === approach && !resized) return;
 
         scene.progress = progress;
