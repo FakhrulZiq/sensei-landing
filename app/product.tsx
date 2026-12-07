@@ -1,4 +1,6 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
+import "./phone.css";
 import homeScreenshot from "../public/tour/ios-home.webp";
 
 const paths = {
@@ -52,18 +54,66 @@ export type MobileScreen =
   | "transaction-pasar"
   | "transaction-transit";
 
+// Coordinates are percentages of the handset width, including its depth.
+const bodyHeight = (150 / 71.9) * 100;
+const cornerRadius = 15;
+const railPoints = [
+  [100 - cornerRadius, cornerRadius, -90],
+  [100 - cornerRadius, bodyHeight - cornerRadius, 0],
+  [cornerRadius, bodyHeight - cornerRadius, 90],
+  [cornerRadius, cornerRadius, 180],
+].flatMap(([cx, cy, start]) =>
+  Array.from({ length: 9 }, (_, step) => {
+    const angle = ((start + (90 * step) / 8) * Math.PI) / 180;
+    return [cx + cornerRadius * Math.cos(angle), cy + cornerRadius * Math.sin(angle)];
+  }),
+);
+
+const rail = railPoints.map(([x, y], index) => {
+  const [nextX, nextY] = railPoints[(index + 1) % railPoints.length];
+  const dx = nextX - x;
+  const dy = nextY - y;
+  const angle = Math.atan2(dy, dx);
+  const light = Math.round(65 + 28 * Math.cos(angle + 0.7));
+  return (
+    <i key={index} className="handset-rail" style={{
+      left: `${(x + nextX) / 2}%`,
+      top: `${((y + nextY) * 50) / bodyHeight}%`,
+      width: `${Math.hypot(dx, dy) + 0.12}%`,
+      backgroundColor: `rgb(${light} ${light + 14} ${light + 32})`,
+      transform: `translate(-50%, -50%) rotateZ(${angle}rad) rotateX(90deg)`,
+    }} />
+  );
+});
+
 export function MobileScreenshot({
   screen,
   alt = "",
+  children,
 }: {
   screen: MobileScreen;
   alt?: string;
+  children?: ReactNode;
 }) {
   const source =
     screen === "home" ? homeScreenshot : `/tour/ios-${screen}.webp`;
   return (
     <div className="phone">
-      <Image src={source} alt={alt} width={1206} height={2622} unoptimized />
+      <div className="handset">
+        <div className="handset-back" aria-hidden="true"><i /></div>
+        {rail}
+        <i className="handset-key handset-action" aria-hidden="true" />
+        <i className="handset-key handset-volume-up" aria-hidden="true" />
+        <i className="handset-key handset-volume-down" aria-hidden="true" />
+        <i className="handset-key handset-power" aria-hidden="true" />
+        <i className="handset-key handset-camera-control" aria-hidden="true" />
+        <div className="handset-glass">
+          <div className="handset-display">
+            <Image src={source} alt={alt} width={1206} height={2622} unoptimized />
+            {children}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

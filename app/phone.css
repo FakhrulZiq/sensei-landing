@@ -1,0 +1,104 @@
+.phone {
+  width: 100%;
+  aspect-ratio: 71.9 / 150;
+  container-type: inline-size;
+  --handset-yaw: -14deg;
+}
+
+.handset {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: perspective(580cqw) rotateY(var(--handset-yaw)) rotateX(3deg);
+}
+
+.pair-left .phone, .pair-right .phone {
+  --handset-yaw: calc(var(--angle) * (1 - var(--merge, 0)));
+}
+
+.pair-left, .pair-right {
+  transform-style: preserve-3d;
+}
+
+.report-cards article:nth-child(2) .phone, .closing-device--rear .phone {
+  --handset-yaw: 16deg;
+}
+
+.handset-glass, .handset-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 15cqw;
+  backface-visibility: hidden;
+}
+
+.handset-glass {
+  background: linear-gradient(120deg, #282b30, #0d0e11 27%, #141519 76%, #23252a);
+  box-shadow: inset 0 0 0 .48cqw #73839a, inset 0 0 0 .94cqw #172130;
+  transform: translateZ(6.085cqw);
+}
+
+.handset-back {
+  background: linear-gradient(110deg, #465a74, #27394f);
+  transform: rotateY(180deg) translateZ(6.085cqw);
+}
+
+.handset-back i {
+  position: absolute;
+  inset: 3% 5% auto;
+  height: 26%;
+  border-radius: 10cqw;
+  box-shadow: inset 0 .55cqw .8cqw #aab9ca70, 0 1cqw 1.4cqw #17243690;
+  --lens: #38506a 0%, #0b131f 39%, #090b0e 64%, #6f8198 72%, #213044 85%, transparent 99%;
+  background:
+    radial-gradient(circle 9.7cqw at 17% 25%, var(--lens)),
+    radial-gradient(circle 9.7cqw at 17% 75%, var(--lens)),
+    radial-gradient(circle 9.7cqw at 38% 50%, var(--lens)),
+    radial-gradient(circle 3.4cqw at 87% 24%, #e4ded0 80%, #87929f 94%, transparent),
+    radial-gradient(circle 3.5cqw at 87% 76%, #17212e 80%, transparent),
+    linear-gradient(120deg, #5b6e84, #364a62);
+}
+
+.handset-rail {
+  position: absolute;
+  height: 12.17cqw;
+  background-image: linear-gradient(to bottom, #ffffff40, transparent 27% 69%, #0005);
+}
+
+.handset-key {
+  position: absolute;
+  left: -.55%;
+  width: 3.1%;
+  height: 8%;
+  border-radius: 2cqw;
+  background: linear-gradient(90deg, #25272a, #929499 40%, #44474a);
+  transform: translateX(-50%) rotateY(90deg);
+}
+
+.handset-action { top: 20%; height: 4%; }
+.handset-volume-up { top: 28%; }
+.handset-volume-down { top: 38%; }
+.handset-power { left: 100.55%; top: 30%; height: 11%; }
+.handset-camera-control {
+  left: 100.1%;
+  top: 66%;
+  height: 10%;
+  width: 4.4%;
+  background: #263447;
+  border: .4cqw solid #64768d;
+}
+
+.handset-display {
+  position: absolute;
+  inset: 2.75cqw;
+  overflow: hidden;
+  border-radius: 12.25cqw;
+  background: #050609;
+}
+
+/* The full-resolution captures include the status bar and Dynamic Island. */
+.handset-display img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

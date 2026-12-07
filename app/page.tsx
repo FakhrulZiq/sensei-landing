@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import AlertCaptureDemo from "./alert-capture-demo";
 import { approvedLegal, httpsLink } from "./legal-content";
 import PlusPlans from "./plus-plans";
 import { Icon, MobileScreenshot, WebScreenshot } from "./product";
@@ -198,66 +199,11 @@ function NotificationStory() {
             Your bank sends an alert. SenSei helps you record it.
           </h2>
           <p>
-            You pay for coffee, and a bank alert lights up your phone. With
-            optional capture, SenSei looks for payments and money received in
-            supported alerts. You decide which entries to save.
+            Turn on alert capture to find payments and money received in supported
+            notifications. You review each match and choose what to save.
           </p>
         </div>
-        <div className="alert-example" data-sample="true">
-          <p>Example payment</p>
-          <strong className="payment-amount">RM 18.50</strong>
-          <ol data-scroll-scene="steps">
-            <li>
-              <span className="payment-node" aria-hidden="true">
-                <Icon name="bell" />
-              </span>
-              <h3>Bank alert</h3>
-              <p>RM 18.50 paid at Kedai Kopi.</p>
-            </li>
-            <li>
-              <span className="payment-node" aria-hidden="true">
-                <Icon name="receipt" />
-              </span>
-              <h3>Review inbox</h3>
-              <p>Check the merchant, amount, and category.</p>
-            </li>
-            <li>
-              <span className="payment-node" aria-hidden="true">
-                <Icon name="checkCircle" />
-              </span>
-              <h3>Saved transaction</h3>
-              <p>RM 18.50 under Food &amp; drinks.</p>
-            </li>
-          </ol>
-          <div className="alert-screen" aria-hidden="true">
-            <MobileScreenshot screen="alerts" />
-          </div>
-        </div>
-        <dl className="story-band-details">
-          <div>
-            <dt>Android</dt>
-            <dd>
-              If you grant Notification access, SenSei reads the titles and text
-              of app notifications on your phone, including while SenSei is
-              closed. Matching payment alerts go to the review inbox.
-            </dd>
-          </div>
-          <div>
-            <dt>iPhone</dt>
-            <dd>
-              You set up a Shortcuts automation. SenSei reads the title and text
-              that your automation sends.
-            </dd>
-          </div>
-          <div>
-            <dt>Bank access</dt>
-            <dd>
-              Capture uses alerts from your phone. SenSei never connects
-              directly to your bank or asks for a bank login, PIN, or one-time
-              code.
-            </dd>
-          </div>
-        </dl>
+        <AlertCaptureDemo />
       </div>
     </section>
   );
@@ -278,8 +224,15 @@ function SecurityStory() {
             them up or use them on another device, end-to-end encryption
             protects the records you sync.
           </p>
+          <nav
+          className="story-policy-links"
+          aria-label="Security and privacy information"
+        >
+          <Link href="/privacy">Privacy policy</Link>
+          <Link href="/legal">Product policies</Link>
+        </nav>
         </div>
-        <dl className="story-band-details" data-scroll-scene="steps">
+        <dl className="privacy-controls">
           <div>
             <dt>
               <Icon name="lock" />
@@ -315,13 +268,7 @@ function SecurityStory() {
             </dd>
           </div>
         </dl>
-        <nav
-          className="story-policy-links"
-          aria-label="Security and privacy information"
-        >
-          <Link href="/privacy">Read the privacy policy</Link>
-          <Link href="/legal">Explore product policies</Link>
-        </nav>
+
       </div>
     </section>
   );
