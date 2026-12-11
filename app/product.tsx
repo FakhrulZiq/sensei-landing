@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import "./phone.css";
 import homeScreenshot from "../public/tour/ios-home.webp";
 
@@ -75,24 +75,28 @@ const rail = railPoints.map(([x, y], index) => {
   const dy = nextY - y;
   const angle = Math.atan2(dy, dx);
   const light = Math.round(65 + 28 * Math.cos(angle + 0.7));
+  // CSS custom properties preserve the rail values through browser parsing and React hydration.
+  const style = {
+    "--rail-left": `${((x + nextX) / 2).toFixed(6)}%`,
+    "--rail-top": `${(((y + nextY) * 50) / bodyHeight).toFixed(6)}%`,
+    "--rail-width": `${(Math.hypot(dx, dy) + 0.12).toFixed(6)}%`,
+    "--rail-color": `rgb(${light} ${light + 14} ${light + 32})`,
+    "--rail-angle": `${angle.toFixed(6)}rad`,
+  } as CSSProperties;
   return (
-    <i key={index} className="handset-rail" style={{
-      left: `${(x + nextX) / 2}%`,
-      top: `${((y + nextY) * 50) / bodyHeight}%`,
-      width: `${Math.hypot(dx, dy) + 0.12}%`,
-      backgroundColor: `rgb(${light} ${light + 14} ${light + 32})`,
-      transform: `translate(-50%, -50%) rotateZ(${angle}rad) rotateX(90deg)`,
-    }} />
+    <i key={index} className="handset-rail" style={style} />
   );
 });
 
 export function MobileScreenshot({
   screen,
   alt = "",
+  loading,
   children,
 }: {
   screen: MobileScreen;
   alt?: string;
+  loading?: "eager" | "lazy";
   children?: ReactNode;
 }) {
   const source =
@@ -109,7 +113,14 @@ export function MobileScreenshot({
         <i className="handset-key handset-camera-control" aria-hidden="true" />
         <div className="handset-glass">
           <div className="handset-display">
-            <Image src={source} alt={alt} width={1206} height={2622} unoptimized />
+            <Image
+              src={source}
+              alt={alt}
+              width={1206}
+              height={2622}
+              loading={loading}
+              unoptimized
+            />
             {children}
           </div>
         </div>

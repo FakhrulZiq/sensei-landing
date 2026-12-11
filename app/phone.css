@@ -60,8 +60,13 @@
 
 .handset-rail {
   position: absolute;
+  top: var(--rail-top);
+  left: var(--rail-left);
+  width: var(--rail-width);
   height: 12.17cqw;
+  background-color: var(--rail-color);
   background-image: linear-gradient(to bottom, #ffffff40, transparent 27% 69%, #0005);
+  transform: translate(-50%, -50%) rotateZ(var(--rail-angle)) rotateX(90deg);
 }
 
 .handset-key {

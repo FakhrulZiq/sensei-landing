@@ -1572,23 +1572,114 @@ body:has([data-dock]) .tour-header .header-inner {
 .notification-story .story-band-intro > p { max-width: 68ch; }
 
 .alert-example {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  background: var(--mint);
+  border-radius: 1.5rem;
+}
+.payment-stages {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.payment-stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   align-items: center;
-  gap: clamp(1.5rem, 3vh, 2.5rem) clamp(1.5rem, 4vw, 4rem);
-  padding: clamp(1.5rem, 3.5vh, 2.5rem) clamp(1.25rem, 4vw, 3.5rem);
-  background: var(--mint);
-  border-radius: 1.5rem;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  padding-block: 1.5rem;
+}
+.payment-stage + .payment-stage {
+  border-top: 1px solid #b6d5d8;
+}
+[data-motion] .alert-walkthrough {
+  min-height: 320svh;
+}
+[data-motion] .alert-example {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  overflow: clip;
+}
+[data-motion] .payment-stage {
+  grid-area: 1 / 1;
+  padding: 0;
+  border: 0;
+  opacity: var(--visibility, 0);
+  transform: translateY(calc(clamp(-1, var(--depth, 0), 1) * 1rem));
+}
+[data-motion] .alert-screen {
+  width: min(100%, 30svh, 18rem);
+}
+.alert-example > .sample-label {
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: 1rem;
+  margin: 0;
 }
 .alert-screen {
   grid-column: 1;
   grid-row: 1;
   justify-self: center;
-  width: min(100%, 32svh, 19.5rem);
-  position: relative;
+  width: min(100%, 18rem);
 }
 .alert-screen .phone { --handset-yaw: -6deg; }
 
+.payment-step-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+.payment-step-count {
+  margin: 0 0 .65rem;
+  color: var(--balance-band);
+  font-size: .85rem;
+  font-weight: 700;
+}
+.payment-step-copy h3 {
+  margin: 0 0 .65rem;
+  color: var(--ink);
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.payment-step-copy h3 + p {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--body);
+  line-height: 1.5;
+}
+.demo-payment {
+  position: absolute;
+  inset: 6% 0 0;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3cqw;
+  padding: 5cqw;
+  text-align: center;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 5cqw;
+}
+.demo-payment svg {
+  width: 18cqw;
+  height: 18cqw;
+  margin-top: 14cqw;
+  color: var(--balance-band);
+}
+.demo-payment b {
+  font-size: 12cqw;
+  letter-spacing: -.045em;
+}
+.demo-notifications {
+  position: absolute;
+  inset: 6% 0 0;
+  background: var(--paper);
+}
 .demo-banner {
   position: absolute;
   left: 4%;
@@ -1598,224 +1689,128 @@ body:has([data-dock]) .tour-header .header-inner {
   gap: 2.8cqw;
   padding: 2.8cqw 3.4cqw;
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: white;
   border-radius: 4.2cqw;
-  box-shadow: 0 1.2cqw 3.5cqw rgba(16, 39, 43, 0.16), 0 0.3cqw 0.9cqw rgba(0, 0, 0, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1.2cqw 3.5cqw rgba(16, 39, 43, 0.16);
   font: 500 4.2cqw/1.3 var(--body-font);
-  z-index: 10;
-  transition: transform 200ms ease, box-shadow 200ms ease;
 }
-.demo-bank-banner {
-  top: 13.5%;
-}
+.demo-bank-banner { top: 8%; }
 .demo-sensei-banner {
-  top: 26%;
-  z-index: 11;
+  top: 22%;
+  border: 1px solid var(--brand);
+  --tap: var(--notification-tap);
+  --tap-color: var(--brand);
 }
-.demo-banner-action {
-  border: 1px solid rgba(0, 127, 146, 0.35);
-  cursor: pointer;
-  text-align: left;
-  width: calc(100% - 8%);
-}
-.demo-banner-action:hover {
-  transform: scale(1.02);
-  box-shadow: 0 1.6cqw 4cqw rgba(16, 39, 43, 0.22);
+[data-motion] .demo-bank-banner { --arrival: var(--bank-alert, 0); }
+[data-motion] .demo-sensei-banner { --arrival: var(--sensei-alert, 0); }
+[data-motion] .demo-banner {
+  opacity: var(--arrival);
+  transform: translateY(calc((1 - var(--arrival)) * -.8rem));
 }
 .demo-banner-content {
   flex: 1;
   min-width: 0;
 }
 .demo-banner strong {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   font-size: 4.3cqw;
   font-weight: 700;
-  color: var(--ink);
 }
-.demo-banner strong .demo-time {
-  font-size: 3.2cqw;
-  font-weight: 500;
-  color: #72848c;
-}
-.demo-banner p {
-  margin: .35cqw 0 0;
-  font-size: 3.7cqw;
+.demo-banner-content > span {
+  display: block;
+  margin-top: .35cqw;
+  font-size: 4cqw;
   color: #3b5059;
   line-height: 1.3;
 }
-.handset-display .demo-app-logo {
-  width: 9.5cqw !important;
-  height: 9.5cqw !important;
-  flex: none;
-  padding: 1.2cqw;
-  background: white;
-  border-radius: 2.4cqw;
-  object-fit: contain;
-  box-shadow: 0 .4cqw 1.2cqw rgba(0, 0, 0, 0.1);
-}
+.handset-display .demo-app-logo,
 .demo-bank-icon {
   width: 9.5cqw;
   height: 9.5cqw;
   flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.8cqw;
+  border-radius: 2.4cqw;
+}
+.handset-display .demo-app-logo {
+  padding: 1.2cqw;
+  background: white;
+  object-fit: contain;
+  box-shadow: 0 .4cqw 1.2cqw rgba(0, 0, 0, 0.1);
+}
+.demo-bank-icon {
+  display: grid;
+  place-items: center;
   background: #243957;
   color: white;
-  border-radius: 2.4cqw;
 }
 .demo-bank-icon svg {
   width: 5.5cqw;
   height: 5.5cqw;
 }
 
-.demo-screen-action {
+.demo-tap {
   position: absolute;
-  inset: auto 6% 6%;
+  top: 50%;
+  left: 50%;
+  width: clamp(1.6rem, 17cqw, 3rem);
+  aspect-ratio: 1;
+  border: 2px solid var(--tap-color, white);
+  border-radius: 50%;
+  opacity: 0;
+}
+[data-motion] .demo-tap {
+  opacity: clamp(0, calc(min(var(--tap, 0), 1 - var(--tap, 0)) * 4), 1);
+  transform: translate(-50%, -50%) scale(calc(.35 + var(--tap, 0) * 1.3));
+}
+.demo-tap::after {
+  content: "";
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: var(--tap-color, white);
+}
+.demo-pay,
+.demo-save {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2.5cqw;
-  padding: 3.8cqw 0;
-  border-radius: 3.5cqw;
-  border: none;
-  background: var(--brand);
-  color: white;
-  font: 700 4.8cqw/1 var(--body-font);
-  cursor: pointer;
-  box-shadow: 0 1cqw 3cqw rgba(0, 127, 146, 0.35);
-  transition: transform 160ms ease, background-color 160ms ease;
-  z-index: 10;
-}
-.demo-screen-action:hover {
-  background: #006b7b;
-  transform: scale(1.02);
-}
-.demo-screen-action svg {
-  width: 5cqw;
-  height: 5cqw;
-}
-
-.demo-saved {
-  position: absolute;
-  bottom: 8%;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
   gap: 2cqw;
-  padding: 3cqw 5cqw;
-  border-radius: 4cqw;
+  min-height: 12cqw;
   color: white;
-  background: var(--balance-band);
-  font: 700 4.8cqw/1 var(--body-font);
-  box-shadow: 0 1cqw 3cqw rgba(0, 127, 146, 0.3);
-  animation: popIn 300ms ease;
-  z-index: 10;
-}
-.demo-saved svg {
-  width: 5.2cqw;
-  height: 5.2cqw;
-}
-@keyframes popIn {
-  from { opacity: 0; transform: translate(-50%, 20%); }
-  to { opacity: 1; transform: translate(-50%, 0); }
-}
-
-.payment-guide {
-  grid-column: 2;
-  grid-row: 1;
-  min-width: 0;
-}
-.demo-step-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-}
-.demo-step-tab {
-  border: 1px solid #b6d5d8;
-  background: white;
-  color: var(--body);
-  padding: 0.45rem 0.95rem;
-  border-radius: 2rem;
-  font: 600 0.85rem/1.2 var(--body-font);
-  cursor: pointer;
-  transition: all 180ms ease;
-}
-.demo-step-tab:hover {
-  border-color: var(--brand);
-  color: var(--brand);
-}
-.demo-step-tab.is-active {
   background: var(--brand);
-  border-color: var(--brand);
-  color: white;
-  font-weight: 700;
+  border-radius: 3cqw;
+  font: 700 4.3cqw/1.2 var(--body-font);
 }
-.payment-chapters {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.85rem;
+.demo-pay {
+  position: relative;
+  width: 100%;
+  margin-top: 8cqw;
+  --tap: var(--pay-tap);
 }
-.payment-chapter-item {
-  padding: 0.95rem 1.2rem;
-  border-radius: 0.85rem;
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(182, 213, 216, 0.5);
-  cursor: pointer;
-  transition: all 180ms ease;
+.demo-save {
+  position: absolute;
+  inset: auto 3.5% 6% 3.5%;
+  --tap: var(--save-tap);
 }
-.payment-chapter-item:hover {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: #b6d5d8;
+.demo-save svg {
+  width: 4cqw;
+  height: 4cqw;
 }
-.payment-chapter-item.is-active {
-  background: white;
-  border-color: var(--brand);
-  box-shadow: 0 4px 16px rgba(0, 127, 146, 0.12);
-}
-.payment-chapter-item small {
-  display: block;
-  font-weight: 750;
-  font-size: 0.78rem;
-  color: var(--balance-band);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 0.25rem;
-}
-.payment-chapter-item h3 {
-  margin: 0 0 0.35rem;
-  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
-  letter-spacing: -0.025em;
-  color: var(--ink);
-}
-.payment-chapter-item p {
-  margin: 0;
-  color: var(--body);
-  font-size: 0.9rem;
-  line-height: 1.45;
+.demo-inbox-match {
+  position: absolute;
+  inset: 29.5% 4% auto;
+  height: 0;
+  --tap: var(--inbox-tap);
+  --tap-color: var(--brand);
 }
 
 .payment-settings {
-  grid-column: 1 / -1;
-  grid-row: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   gap: clamp(1.5rem, 4vw, 4rem);
   align-items: start;
-  margin-top: 0.5rem;
-  padding-top: clamp(1rem, 2vh, 1.5rem);
-  border-top: 1px solid #b6d5d8;
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--mint);
+  border-radius: 1.5rem;
 }
 .payment-settings .capture-setup { margin: 0; }
 .payment-settings .capture-setup h3 {
@@ -1865,18 +1860,18 @@ body:has([data-dock]) .tour-header .header-inner {
 }
 
 @media (max-width: 768px) {
-  .alert-example { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.25rem; }
-  .alert-screen { grid-column: 1; grid-row: 1; width: min(75vw, 26svh, 16.5rem); }
-  .payment-guide { grid-column: 1; grid-row: 2; width: 100%; }
-  .payment-settings {
-    grid-column: 1;
-    grid-row: 3;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    width: 100%;
-    margin-top: .5rem;
-    padding-top: 1rem;
+  .alert-example {
+    padding: 1.5rem 1.25rem 2.75rem;
+    z-index: 6;
   }
-  .payment-settings .bank-access-note { font-size: .82rem; }
-  .payment-settings summary { padding-block: .6rem; }
+  .scroll-story .tour-return:focus-visible { z-index: 7; }
+  .payment-stage { grid-template-columns: 1fr; }
+  .payment-step-copy { grid-column: 1; }
+  .alert-screen {
+    grid-row: 2;
+    width: min(70vw, 15rem);
+  }
+  [data-motion] .payment-stage { grid-template-rows: 1fr auto; }
+  [data-motion] .alert-screen { width: min(70vw, 24svh, 15rem); }
+  .payment-settings { grid-template-columns: 1fr; gap: 1.25rem; }
 }

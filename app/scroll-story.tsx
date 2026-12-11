@@ -29,6 +29,15 @@ function scrubScene(pin: HTMLElement, scene: HTMLElement, progress: number) {
     set("--zoom", phase(time, 3.38, 4.17));
     set("--caption", phase(time, 3.65, 4.2));
     set("--exit", phase(time, 4.85, 5.45));
+  } else if (scene.dataset.scrollScene === "payment-alerts") {
+    set("--pay-tap", phase(progress, .06, .12));
+    set("--bank-alert", phase(progress, .19, .24));
+    set("--sensei-alert", phase(progress, .29, .34));
+    set("--notification-tap", phase(progress, .37, .43));
+    set("--inbox-tap", phase(progress, .53, .59));
+    set("--save-tap", phase(progress, .74, .81));
+    return phase(progress, .13, .18) + phase(progress, .44, .49)
+      + phase(progress, .60, .65) + phase(progress, .82, .87);
   } else if (scene.id === "capture") {
     set("--land", phase(progress, 0, .15));
     set("--leave", phase(progress, .93, 1));

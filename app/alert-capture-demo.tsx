@@ -1,143 +1,114 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
 import { Icon, MobileScreenshot } from "./product";
 
-type DemoStep = "alerts" | "review" | "saved";
+const stages = [
+  {
+    number: 1,
+    title: "Make a payment",
+    copy: "Scroll to follow a sample RM 18.50 payment at Kedai Kopi.",
+    visual: (
+      <MobileScreenshot screen="review" loading="eager">
+        <div className="demo-payment">
+          <span>Demo Bank</span>
+          <Icon name="wallet" />
+          <strong>Kedai Kopi</strong>
+          <b>RM 18.50</b>
+          <span className="demo-pay">
+            Pay RM 18.50
+            <span className="demo-tap" />
+          </span>
+        </div>
+      </MobileScreenshot>
+    ),
+  },
+  {
+    number: 2,
+    title: "Get a bank alert",
+    copy: "The bank sends a payment alert first. SenSei spots the match and sends a second notification.",
+    visual: (
+      <MobileScreenshot screen="review" loading="eager">
+        <div className="demo-notifications">
+          <div className="demo-banner demo-bank-banner">
+            <span className="demo-bank-icon">
+              <Icon name="wallet" />
+            </span>
+            <span className="demo-banner-content">
+              <strong>Demo Bank</strong>
+              <span>RM 18.50 paid at Kedai Kopi.</span>
+            </span>
+          </div>
+          <div className="demo-banner demo-sensei-banner">
+            <Image
+              className="demo-app-logo"
+              src="/sensei-mark.svg"
+              width={32}
+              height={32}
+              alt=""
+              unoptimized
+            />
+            <span className="demo-banner-content">
+              <strong>SenSei</strong>
+              <span>Payment found. Tap to review RM 18.50 at Kedai Kopi.</span>
+            </span>
+            <span className="demo-tap" />
+          </div>
+        </div>
+      </MobileScreenshot>
+    ),
+  },
+  {
+    number: 3,
+    title: "Open the SenSei inbox",
+    copy: "Opening the SenSei notification takes you to the Kedai Kopi match in To review.",
+    visual: (
+      <MobileScreenshot screen="alerts" loading="eager">
+        <span className="demo-inbox-match">
+          <span className="demo-tap" />
+        </span>
+      </MobileScreenshot>
+    ),
+  },
+  {
+    number: 3,
+    title: "Review the match",
+    copy: "Check the shop, amount, and suggested category before saving the payment.",
+    visual: (
+      <MobileScreenshot screen="review" loading="eager">
+        <span className="demo-save">
+          <Icon name="check" />
+          Save RM 18.50
+          <span className="demo-tap" />
+        </span>
+      </MobileScreenshot>
+    ),
+  },
+  {
+    number: 4,
+    title: "Record saved",
+    copy: "The purchase appears under Food & drinks and counts toward your spending.",
+    visual: <MobileScreenshot screen="transaction-kopi" loading="eager" />,
+  },
+];
 
 export default function AlertCaptureDemo() {
-  const [step, setStep] = useState<DemoStep>("alerts");
-
   return (
-    <div className="alert-example" data-sample="true">
-      <div className="alert-screen" aria-hidden="true">
-        {step === "alerts" && (
-          <MobileScreenshot screen="home">
-            <div className="demo-banner demo-bank-banner">
-              <span className="demo-bank-icon">
-                <Icon name="wallet" />
-              </span>
-              <div className="demo-banner-content">
-                <strong>
-                  Demo Bank <span className="demo-time">now</span>
-                </strong>
-                <p>RM 18.50 paid at Kedai Kopi.</p>
-              </div>
-            </div>
-            <button
-              type="button"
-              className="demo-banner demo-sensei-banner demo-banner-action"
-              onClick={() => setStep("review")}
-              aria-label="Open SenSei alert review"
-            >
-              <Image
-                className="demo-app-logo"
-                src="/sensei-mark.svg"
-                width={32}
-                height={32}
-                alt="SenSei"
-                unoptimized
-              />
-              <div className="demo-banner-content">
-                <strong>
-                  SenSei <span className="demo-time">now</span>
-                </strong>
-                <p>Payment found. Tap to review RM 18.50 at Kedai Kopi.</p>
-              </div>
-            </button>
-          </MobileScreenshot>
-        )}
-
-        {step === "review" && (
-          <MobileScreenshot screen="review">
-            <button
-              type="button"
-              className="demo-screen-action demo-save-action"
-              onClick={() => setStep("saved")}
-            >
-              <Icon name="checkCircle" />
-              <span>Save RM 18.50</span>
-            </button>
-          </MobileScreenshot>
-        )}
-
-        {step === "saved" && (
-          <MobileScreenshot screen="home">
-            <div className="demo-saved">
-              <Icon name="checkCircle" />
-              <span>Record saved</span>
-            </div>
-          </MobileScreenshot>
-        )}
-      </div>
-
-      <div className="payment-guide">
-        <div className="demo-step-nav" role="tablist" aria-label="Demo steps">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={step === "alerts"}
-            className={`demo-step-tab ${step === "alerts" ? "is-active" : ""}`}
-            onClick={() => setStep("alerts")}
-          >
-            1. Alerts received
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={step === "review"}
-            className={`demo-step-tab ${step === "review" ? "is-active" : ""}`}
-            onClick={() => setStep("review")}
-          >
-            2. Review match
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={step === "saved"}
-            className={`demo-step-tab ${step === "saved" ? "is-active" : ""}`}
-            onClick={() => setStep("saved")}
-          >
-            3. Saved to records
-          </button>
+    <>
+      <div className="alert-walkthrough" data-scroll-scene="payment-alerts" data-sample="true">
+        <div className="alert-example" data-scroll-pin>
+          <ol className="payment-stages" role="list">
+            {stages.map(({ number, title, copy, visual }, index) => (
+              <li className="payment-stage" data-scroll-layer={index} key={title}>
+                <div className="payment-step-copy">
+                  <p className="payment-step-count">Step {number} of 4</p>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </div>
+                <div className="alert-screen" aria-hidden="true">{visual}</div>
+              </li>
+            ))}
+          </ol>
+          <p className="sample-label">Sample data</p>
         </div>
-
-        <ol className="payment-chapters">
-          <li
-            className={`payment-chapter-item ${step === "alerts" ? "is-active" : ""}`}
-            onClick={() => setStep("alerts")}
-          >
-            <small>Step 1 of 3</small>
-            <h3>Bank alert &amp; SenSei match</h3>
-            <p>
-              Your bank sends a payment alert. SenSei catches the notification and
-              prompts you with the merchant and amount.
-            </p>
-          </li>
-          <li
-            className={`payment-chapter-item ${step === "review" ? "is-active" : ""}`}
-            onClick={() => setStep("review")}
-          >
-            <small>Step 2 of 3</small>
-            <h3>Review the match</h3>
-            <p>
-              Tap the notification to open SenSei and check the shop, amount, and
-              suggested category before saving.
-            </p>
-          </li>
-          <li
-            className={`payment-chapter-item ${step === "saved" ? "is-active" : ""}`}
-            onClick={() => setStep("saved")}
-          >
-            <small>Step 3 of 3</small>
-            <h3>Record saved</h3>
-            <p>
-              The purchase appears immediately under Food &amp; drinks and updates your
-              budgets and spending insights.
-            </p>
-          </li>
-        </ol>
       </div>
 
       <div className="payment-settings">
@@ -171,6 +142,6 @@ export default function AlertCaptureDemo() {
           </span>
         </p>
       </div>
-    </div>
+    </>
   );
 }
