@@ -1,13 +1,21 @@
 // Moved from the mobile privacy policy and updated for the browser workspace.
 export const privacyPolicy = {
   locale: "en",
-  updatedDate: "5 December 2026",
+  updatedDate: "18 December 2026",
   sections: [
     {
       title: "What stays on your phone",
       paragraphs: [
         "Your accounts, transactions, budgets, commitments, payday, receipts and notes are saved in a database on your phone. This policy explains what leaves your phone when you use optional sync or cloud receipt reading.",
         "SenSei doesn’t serve ads, doesn’t sell data, and doesn’t track you across other apps or websites."
+      ]
+    },
+    {
+      title: "AI assistant (optional)",
+      paragraphs: [
+        "With your permission, SenSei sends chat messages and any approved spending, balance or commitment summary to OpenAI through our server. Your encrypted backup keys stay on your devices. We do not store chat messages or summaries on our server. The phone keeps the chat for the session.",
+        "OpenAI may keep submitted content for abuse monitoring, typically for up to 30 days. You can change or revoke AI permissions in Settings. Revoking permission stops future sharing.",
+        "SenSei keeps consent settings and records token counts and processing costs to enforce monthly AI limits. Usage records contain no chat content and are scheduled for deletion 40 days after the usage month ends, including when cloud data is deleted earlier."
       ]
     },
     {
